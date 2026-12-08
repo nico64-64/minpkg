@@ -256,15 +256,15 @@ function installer
 
 
 	#Décompression du package:
-	archive_name="$1"
+	archive_name="$HOME/.cache/minpkg/sandbox/$(basename $1)"
 	case $archiver in
 	tar)
 		if [[ -v verbose ]]
 		then
 			echo "Décompression du tarball..."
 		fi
-		tar -xf "$1"
-		pkg="${1%.tar*}" #enlève le .tar* du nom du package, maintenant qu'il est décompressé
+		tar -xf "$archive_name"
+		pkg="${archive_name%.tar*}" #enlève le .tar* du nom du package, maintenant qu'il est décompressé
 
 		if [[ ! -d "$pkg" ]]
 		then
@@ -281,7 +281,7 @@ function installer
 		then
 			echo "Décompression du zipfile..."
 		fi
-		unzip "$1"
+		unzip "$archive_name"
 		pkg="${1%.zip}"
 
 		if [[ ! -d "$pkg" ]]
@@ -300,7 +300,7 @@ function installer
 
 	if [[ ! -v keep_source ]] && [[ "$archiver" != "none" ]]
 	then
-		rm "$1" #enlève l'archive du sandbox
+		rm "$archive_name" #enlève l'archive du sandbox
 	fi
 	cd "$pkg"
 	echo "Package décompressé en $pkg, placé dans la sandbox." >> $HOME/.cache/minpkg/install.log
